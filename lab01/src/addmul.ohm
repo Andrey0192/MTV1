@@ -1,3 +1,12 @@
 AddMul {
- // Write the rules here
+  Add = Add "+" Mul  -- plus
+      | Mul          -- term
+
+  Mul = Mul "*" Pri  -- times
+      | Pri          -- term
+
+  Pri = "(" Add ")"  -- paren
+      | number       -- number
+
+  number = digit+
 }

@@ -13,7 +13,8 @@
     "moveJs": "cp src/*.ohm-bundle.js out || copy src\\*.ohm-bundle.js out",
     "copyTs": "cp src/*.ohm-bundle.d.ts out || copy src\\*.ohm-bundle.d.ts out",
     "build": "pnpm buildOhm && pnpm ohm generateBundles --withTypes src/*.ohm && tsc --build && pnpm moveJs && pnpm copyTs",
-    "test": "pnpm build && pnpm jest . -c ../../jest.config.js"
+    "test": "pnpm build && pnpm -C .. jest lab08 -c ./jest.config.js"
+
   },
   "keywords": [],
   "author": "",

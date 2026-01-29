@@ -1,8 +1,9 @@
-import { parseExpr } from "./parser";
-import { printExpr } from "./printExpr";
+import { parseExpr } from './parser';
+import { printExpr } from './printExpr';
 
-export * from "./printExpr";
-export * from "./ast";
-export * from "./parser";
+export * from './ast';
+export * from './parser';
+export * from './printExpr';
 
-export const parseAndPrint = (source: string): string => printExpr(parseExpr(source));
+export const parseAndPrint = (source: string): string =>
+  printExpr(parseExpr(source));

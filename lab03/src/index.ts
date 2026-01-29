@@ -1,24 +1,35 @@
-import {  MatchResult } from "ohm-js";
-import grammar  from "./arith.ohm-bundle";
+import { MatchResult } from "ohm-js";
+import grammar from "./arith.ohm-bundle";
 import { arithSemantics } from "./calculate";
 
 export const arithGrammar = grammar;
-export {ArithmeticActionDict, ArithmeticSemantics} from './arith.ohm-bundle';
+export {
+  ArithmeticActionDict,
+  ArithmeticSemantics,
+} from "./arith.ohm-bundle";
 
-export function evaluate(content: string, params?: {[name:string]:number}): number
-{
-    return calculate(parse(content), params ?? {});
-}
-export class SyntaxError extends Error
-{
-}
+type Env = { [name: string]: number };
 
-export function parse(content: string): MatchResult
-{
-    throw "Not implemented";
+export class SyntaxError extends Error {
+
 }
 
-function calculate(expression: MatchResult, params: {[name:string]: number}): number
-{
-    throw "Not implemented";
+
+export function parse(content: string): MatchResult {
+  const result = grammar.match(content, "Expr");
+  if (result.succeeded()) {
+    return result;
+  }
+  throw new SyntaxError(result.message);
+}
+
+function calculate(expression: MatchResult, params: Env): number {
+  return arithSemantics(expression).calculate(params);
+}
+
+export function evaluate(
+  content: string,
+  params: Env = {},
+): number {
+  return calculate(parse(content), params);
 }

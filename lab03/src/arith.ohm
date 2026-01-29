@@ -1,3 +1,42 @@
 Arithmetic {
-    // write rules here
+  Expr
+    = SumExpr
+
+  SumExpr
+    = ProdExpr SumTail*
+
+  SumTail
+    = "+" ProdExpr  -- plus
+    | "-" ProdExpr  -- minus
+
+  ProdExpr
+    = UnaryExpr ProdTail*
+
+  ProdTail
+    = "*" UnaryExpr  -- times
+    | "/" UnaryExpr  -- div
+
+  UnaryExpr
+    = "-" UnaryExpr  -- neg
+    | PrimaryExpr
+
+  PrimaryExpr
+    = number         -- num
+    | variable       -- var
+    | "(" Expr ")"   -- paren
+
+  variable
+    = ident
+
+  ident
+    = letter identRest*
+
+  identRest
+    = letter
+    | digit
+
+  number
+    = digit+
+
+  space += " " | "\t" | "\n"
 }

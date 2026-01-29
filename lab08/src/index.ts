@@ -1,4 +1,5 @@
 
+
 export class FunnyError extends Error {
     constructor(
         message: string,
@@ -12,5 +13,7 @@ export class FunnyError extends Error {
     }
 }
 
-export * from './parser';
-export * from './funny';
+export * from "./errors";
+export * from "./parser";
+export * from "./funny";
+

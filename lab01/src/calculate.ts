@@ -1,20 +1,20 @@
-import { Dict, MatchResult, Semantics } from "ohm-js";
-import grammar, { AddMulActionDict } from "./addmul.ohm-bundle";
+import grammar, { AddMulActionDict, AddMulSemantics } from "./addmul.ohm-bundle.js";
 
-export const addMulSemantics: AddMulSemantics = grammar.createSemantics() as AddMulSemantics;
+export const addMulSemantics: AddMulSemantics = grammar.createSemantics();
+
+const addMulCalc: AddMulActionDict<number> = {
+
+    Add_plus(l, _op, r) { return l.calculate() + r.calculate(); },
+    Add_term(t) { return t.calculate(); },
+
+    Mul_times(l, _op, r) { return l.calculate() * r.calculate(); },
+    Mul_term(t) { return t.calculate(); },
 
 
-const addMulCalc = {
-/// write the action rules here
-} satisfies AddMulActionDict<number>
+    Pri_paren(_o, e, _c) { return e.calculate(); },
+    Pri_number(n) { return n.calculate(); },
 
-addMulSemantics.addOperation<Number>("calculate()", addMulCalc);
+    number(_ds) { return parseInt(this.sourceString, 10); }
+};
 
-interface AddMulDict  extends Dict {
-    calculate(): number;
-}
-
-interface AddMulSemantics extends Semantics
-{
-    (match: MatchResult): AddMulDict;
-}
+addMulSemantics.addOperation<number>("calculate()", addMulCalc);

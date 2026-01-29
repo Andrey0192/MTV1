@@ -10,7 +10,7 @@
     ],
     "scripts": {
         "build": "tsc --build",
-        "test": "pnpm build && pnpm jest . -c ../../jest.config.ts"
+        "test": "pnpm build && pnpm jest . -c ../jest.config.ts"
     },
     "keywords": [],
     "author": "",

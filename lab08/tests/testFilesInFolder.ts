@@ -15,12 +15,20 @@ export function addIntGroup(e: any, groups: {[key: string]: string;}, groupName:
 }
 
 export function testFilesInFolder(folder: string, parseFunc: (source: string)=>any) {
-    let files = readdirSync(folder, { withFileTypes: true, recursive: true });
-    for (const file of files) {
-        const filePathString = pathJoin(file.parentPath, file.name);
+
+    function* walk(dir: string): IterableIterator<string> {
+        const entries = readdirSync(dir, { withFileTypes: true });
+        for (const e of entries) {
+            const full = pathJoin(dir, e.name);
+            if (e.isDirectory()) yield* walk(full);
+            else yield full;
+        }
+    }
+
+    for (const filePathString of walk(folder)) {
         const filePath = pathParse(filePathString);
 
-        if (!file.isDirectory() && filePath.ext == ".funny") {
+        if (filePath.ext == ".funny") {
             const name = filePath.name.replaceAll(".", " ");
             const sample = readFileSync(filePathString, 'utf-8');
             const m = filePath.base.match(testRe);
@@ -38,7 +46,7 @@ export function testFilesInFolder(folder: string, parseFunc: (source: string)=>a
                     test(name, () => expect(() => parseFunc(sample)).toThrow(
                         expect.objectContaining(e)));
                 }
-                else // no error specified in the file name
+                else
                     test(name, () => expect(() => parseFunc(sample)).not.toThrow());
             }
         }
